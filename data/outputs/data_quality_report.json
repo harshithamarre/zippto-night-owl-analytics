@@ -1,0 +1,198 @@
+{
+  "raw_total_rows": 340249,
+  "raw_utc_rows": 102224,
+  "raw_ist_rows": 238025,
+  "raw_city_variants_changed": 102359,
+  "duplicates": {
+    "rows_before": 340249,
+    "rows_after": 336547,
+    "duplicate_order_id_rows_removed": 3702,
+    "exact_full_row_duplicates": 1133,
+    "cross_system_or_spelling_duplicates": 2569,
+    "removed_by_status": {
+      "DELIVERED": 3477,
+      "REFUNDED": 123,
+      "CANCELLED": 102
+    },
+    "removed_test_rows": 17,
+    "conflicting_ist_timestamps": 0
+  },
+  "refunds": {
+    "raw_refund_rows": 10128,
+    "dedup_refund_rows": 10005,
+    "unmatched_refunds": 0,
+    "refund_non_delivered_parents": 0,
+    "refund_timestamp_offset_hours_min": 6.0,
+    "refund_timestamp_offset_hours_max": 6.0,
+    "refund_timestamp_offset_hours_mean": 6.0,
+    "total_refund_gmv": 3374553.45
+  },
+  "test_orders": {
+    "raw_test_rows": 917,
+    "dedup_test_rows": 900,
+    "dedup_by_status": {
+      "DELIVERED": 870,
+      "CANCELLED": 30
+    }
+  },
+  "cancelled_orders_excluded_from_fact": 8661,
+  "final_delivered_orders": 316981,
+  "invalid_status_rows": 0,
+  "invalid_gmv_rows": 0,
+  "invalid_discount_rows": 0,
+  "invalid_fee_rows": 0,
+  "invalid_delivery_minutes_rows": 0,
+  "referential_integrity": {
+    "orphan_customer_ids": 0,
+    "orphan_store_ids": 0,
+    "orphan_rider_ids": 0
+  },
+  "store_nights": {
+    "night_enabled_stores": 16,
+    "num_nights": 56,
+    "total_store_nights": 896,
+    "zero_order_store_nights": 0,
+    "fixed_night_store_cost_total": 2060800.0,
+    "allocated_night_store_cost_total": 2060800.0
+  },
+  "missing_values_raw": {
+    "promo_code": 280899,
+    "delivered_minutes": 18921
+  },
+  "city_mapping": [
+    {
+      "raw_city": "Bengaluru",
+      "city": "Bengaluru",
+      "raw_row_count": 80300
+    },
+    {
+      "raw_city": "bengaluru ",
+      "city": "Bengaluru",
+      "raw_row_count": 11624
+    },
+    {
+      "raw_city": "Bangalore",
+      "city": "Bengaluru",
+      "raw_row_count": 11578
+    },
+    {
+      "raw_city": "BLR",
+      "city": "Bengaluru",
+      "raw_row_count": 11501
+    },
+    {
+      "raw_city": "Gurugram",
+      "city": "Gurugram",
+      "raw_row_count": 42640
+    },
+    {
+      "raw_city": "Gurgaon",
+      "city": "Gurugram",
+      "raw_row_count": 9228
+    },
+    {
+      "raw_city": "gurugram",
+      "city": "Gurugram",
+      "raw_row_count": 9088
+    },
+    {
+      "raw_city": "Hyderabad",
+      "city": "Hyderabad",
+      "raw_row_count": 42111
+    },
+    {
+      "raw_city": "hyderabad ",
+      "city": "Hyderabad",
+      "raw_row_count": 9041
+    },
+    {
+      "raw_city": "Hyd",
+      "city": "Hyderabad",
+      "raw_row_count": 9035
+    },
+    {
+      "raw_city": "Mumbai",
+      "city": "Mumbai",
+      "raw_row_count": 72839
+    },
+    {
+      "raw_city": "Bombay",
+      "city": "Mumbai",
+      "raw_row_count": 15687
+    },
+    {
+      "raw_city": "mumbai",
+      "city": "Mumbai",
+      "raw_row_count": 15577
+    }
+  ],
+  "cleaning_steps": [
+    {
+      "step": "1. Raw Ingestion",
+      "issue": "Untouched source orders.csv",
+      "affected_rows": 340249,
+      "method": "Loaded verbatim into DuckDB `raw_orders`",
+      "rows_before": 340249,
+      "rows_after": 340249,
+      "reason": "Preserve immutable raw audit trail before transformations"
+    },
+    {
+      "step": "2. Timestamp Standardization",
+      "issue": "Mixed naive IST (`app`) and ISO UTC `Z` (`legacy_pos`) timestamps",
+      "affected_rows": 102224,
+      "method": "Parsed `legacy_pos` as UTC, converted to Asia/Kolkata (+05:30), aligned with IST wall-clock",
+      "rows_before": 340249,
+      "rows_after": 340249,
+      "reason": "Prevent 5.5-hour shift that misclassifies night (00:00\u201304:00 IST) vs day orders"
+    },
+    {
+      "step": "3. City Standardization",
+      "issue": "9 messy spellings/aliases (Bangalore, BLR, bengaluru, Bombay, mumbai, Gurgaon, gurugram, Hyd, hyderabad)",
+      "affected_rows": 102359,
+      "method": "Trim whitespace, lowercase, map via canonical dictionary to 4 cities",
+      "rows_before": 340249,
+      "rows_after": 340249,
+      "reason": "Prevent fragmented city-level GMV, margin, and experiment rollups"
+    },
+    {
+      "step": "4. Deduplication",
+      "issue": "Duplicate `order_id` rows (1,133 exact + 2,569 cross-system/city-spelling duplicates)",
+      "affected_rows": 3702,
+      "method": "Canonicalize first, verify identical IST timestamp, keep 1 row per `order_id` (prefer `app`)",
+      "rows_before": 340249,
+      "rows_after": 336547,
+      "reason": "Eliminate double-counting of orders, GMV, refunds, and costs"
+    },
+    {
+      "step": "5. Refund Separation & Linkage",
+      "issue": "Refunds stored as negative GMV rows with `-R` suffix and +6.0 hr timestamp offset",
+      "affected_rows": 10005,
+      "method": "Extracted to `clean_refunds`, linked via `parent_order_id = REPLACE(order_id, '-R', '')` to original delivered order",
+      "rows_before": 336547,
+      "rows_after": 326542,
+      "reason": "Attribute refunds accurately to original order hour/date/night flag instead of +6 hr refund time"
+    },
+    {
+      "step": "6. Test Order Exclusion",
+      "issue": "Synthetic QA smoke-test orders (`is_test = TRUE`, all GMV = \u20b91.00)",
+      "affected_rows": 900,
+      "method": "Excluded `is_test = TRUE` (870 DELIVERED + 30 CANCELLED after dedup; 917 raw)",
+      "rows_before": 326542,
+      "rows_after": 325642,
+      "reason": "Prevent \u20b91 smoke-test records from distorting order counts, AOV, and margins"
+    },
+    {
+      "step": "7. Cancelled Order Exclusion (Order-Level Fact)",
+      "issue": "Unfulfilled orders (`status = CANCELLED`, null `delivered_minutes`)",
+      "affected_rows": 8661,
+      "method": "Retained in `clean_orders_all`; excluded from `fct_delivered_orders`",
+      "rows_before": 325642,
+      "rows_after": 316981,
+      "reason": "Order-level KPIs, on-time %, and unit economics apply to delivered orders per spec"
+    }
+  ],
+  "date_range_orders_ist": {
+    "min": "2026-08-03 06:00:31",
+    "max": "2026-11-22 23:59:33"
+  }
+}

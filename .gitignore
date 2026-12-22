@@ -1,0 +1,30 @@
+# Environment & Secrets
+.env
+*.pem
+*.key
+
+# Raw / Large Datasets & Generated DBs
+data/raw/*.zip
+data/raw/extracted/
+data/processed/*.duckdb
+data/processed/*.duckdb.wal
+data/processed/*.parquet
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

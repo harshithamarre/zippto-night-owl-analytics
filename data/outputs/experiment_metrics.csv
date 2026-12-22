@@ -1,0 +1,10 @@
+metric,test,treatment_n,control_n,treatment_mean,control_mean,abs_diff,rel_lift_pct,ci95_low_welch,ci95_high_welch,ci95_low_boot,ci95_high_boot,z_stat,p_value,mann_whitney_p,statistically_significant_5pct
+Night conversion rate (>=1 night order),Two-proportion z-test,21098,20902,0.215281,0.21175,0.003531,1.67,-0.004307,0.011369,,,0.8829,0.3772794577213896,,False
+Night orders per assigned user,Welch t-test + Mann-Whitney U + Bootstrap CI,21098,20902,0.746706,0.650129,0.096577,14.85,0.06696,0.126193,0.067243,0.123828,,1.6609750493178342e-10,0.016047641520014845,True
+Total orders (night+day) per assigned user,Welch t-test + Mann-Whitney U + Bootstrap CI,21098,20902,4.200635,4.071429,0.129207,3.17,0.063529,0.194884,0.061683,0.191782,,0.00011548372926808859,0.01767827500336511,True
+"Night AOV (customer-level mean across converters, INR)",Welch t-test + Mann-Whitney U + Bootstrap CI,4542,4426,473.893005,474.338026,-0.445021,-0.09,-6.447274,5.557232,-5.735047,5.514122,,0.8844623442198031,0.4128397059594743,False
+Night net revenue per assigned user (INR),Welch t-test + Mann-Whitney U + Bootstrap CI,21098,20902,76.356933,82.556836,-6.199903,-7.51,-9.669318,-2.730488,-9.701452,-2.494457,,0.0004613059070711356,0.9572400545027521,True
+Night contribution margin per assigned user (INR),Welch t-test + Mann-Whitney U + Bootstrap CI,21098,20902,-24.576829,-5.405774,-19.171055,354.64,-20.499955,-17.842156,-20.446226,-17.902291,,4.88099262737146e-174,4.202206404244246e-126,True
+Total contribution margin (night+day) per assigned user (INR),Welch t-test + Mann-Whitney U + Bootstrap CI,21098,20902,311.972743,326.131442,-14.158699,-4.34,-20.388487,-7.928911,-20.747796,-7.781195,,8.427710265103089e-06,1.31783589985691e-08,True
+"Night repeat rate (among converters, >=2 orders)",Two-proportion z-test,4542,4426,0.88111,0.83258,0.048529,5.83,0.034052,0.063007,,,6.5664,5.153593798879519e-11,,True
+"Night repeat share (all assigned users, >=2 orders)",Two-proportion z-test,21098,20902,0.189686,0.176299,0.013387,7.59,0.005993,0.020782,,,3.5475,0.0003888785278938343,,True

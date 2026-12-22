@@ -1,0 +1,6 @@
+scenario,est_8wk_cm_inr,annualized_cm_inr,notes
+"Status Quo (actual W9–W16, 50% free delivery, 16 stores)",-631513.0,-4104837.0,Observed historical result
+"End Free Delivery (₹25 fee, keep all 16 stores)",-368272.0,-2393771.0,Scaled control-group unit economics across 42K users
+"End Free Delivery + Consolidate GUR/HYD (4→2 stores, 100% retained)",146928.0,955029.0,Assumes 2 dark stores per city can absorb ~45 orders/store-night
+"End Free Delivery + Consolidate GUR/HYD (4→2 stores, 85% retained)",57130.0,371346.0,Conservative stress test with 15% demand drop from wider radius
+End Free Delivery + Operate BLR & MUM Only (8 stores),63479.0,412613.0,Immediately profitable baseline; exits GUR/HYD night window

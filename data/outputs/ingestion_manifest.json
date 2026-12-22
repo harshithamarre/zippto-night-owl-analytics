@@ -1,0 +1,169 @@
+{
+  "raw_zip_sha256": "51695f151f550dbf3268389acac242c2fae7973002977125c353b34df342946e",
+  "tables": {
+    "raw_orders": {
+      "source_file": "orders.csv",
+      "row_count": 340249,
+      "columns": [
+        {
+          "name": "order_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "customer_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "store_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "rider_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "city",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "created_at",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source_system",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "gmv",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "discount",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "delivery_fee",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "promo_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "promised_minutes",
+          "type": "BIGINT"
+        },
+        {
+          "name": "delivered_minutes",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "is_test",
+          "type": "BOOLEAN"
+        }
+      ],
+      "sha256": "edc4f4fe34450a0651fdc2e34a60a2aca5d440c7de36e5461391f58b191b643a"
+    },
+    "raw_customers": {
+      "source_file": "customers.csv",
+      "row_count": 42000,
+      "columns": [
+        {
+          "name": "customer_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "city",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "signup_date",
+          "type": "DATE"
+        }
+      ],
+      "sha256": "27f8a912c85715843d158ba13d9fd1bff4f69c5de262e88b216a5da3da02323a"
+    },
+    "raw_stores": {
+      "source_file": "stores.csv",
+      "row_count": 28,
+      "columns": [
+        {
+          "name": "store_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "city",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "night_enabled",
+          "type": "BOOLEAN"
+        }
+      ],
+      "sha256": "1cb786716e2d85a68eefa7f1b2af90df827f821b33f6dbe6423703759534adfc"
+    },
+    "raw_riders": {
+      "source_file": "riders.csv",
+      "row_count": 240,
+      "columns": [
+        {
+          "name": "rider_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "city",
+          "type": "VARCHAR"
+        }
+      ],
+      "sha256": "08f1467ad0ae74ebe0b993a83b5646badde1343a4dbf73bbf1af531f36f2bfa9"
+    },
+    "raw_experiment_assignment": {
+      "source_file": "experiment_assignment.csv",
+      "row_count": 42000,
+      "columns": [
+        {
+          "name": "customer_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "experiment_group",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "assigned_at",
+          "type": "DATE"
+        }
+      ],
+      "sha256": "93f293de82d980d78f0d2a9793a25604db3c3939819ba5575467c3433e50a721"
+    },
+    "raw_cost_rider_by_hour": {
+      "source_file": "cost_rider_by_hour.csv",
+      "row_count": 24,
+      "columns": [
+        {
+          "name": "hour",
+          "type": "BIGINT"
+        },
+        {
+          "name": "rider_cost_per_order",
+          "type": "DOUBLE"
+        }
+      ],
+      "sha256": "4f8ba6517b8b0ee5b9c973fd2251528237cc6de68f49ccd79a35f2b010ec9340"
+    },
+    "raw_cost_sheet": {
+      "source_file": "cost_sheet.json",
+      "row_count": 1,
+      "values": {
+        "gross_margin_on_goods": 0.22,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_store_per_night_inr": 2300.0,
+        "notes": "Net revenue = 22% of (GMV - discount) + delivery fee. Night store cost applies to night-enabled stores for every night (00:00-04:00 IST) since launch, spread over that store-night's orders."
+      }
+    }
+  }
+}

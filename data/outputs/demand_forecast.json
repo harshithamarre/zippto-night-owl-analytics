@@ -1,0 +1,586 @@
+{
+  "best_model": "SARIMA(1,0,1)x(1,0,1,7)",
+  "train_days": 42,
+  "holdout_days": 14,
+  "forecast_days": 28,
+  "model_evaluation": [
+    {
+      "model": "SARIMA(1,0,1)x(1,0,1,7)",
+      "mae": 14.33,
+      "rmse": 21.46,
+      "mape_pct": 2.9
+    },
+    {
+      "model": "Holt-Winters (Add Trend + Weekly)",
+      "mae": 23.6,
+      "rmse": 26.7,
+      "mape_pct": 4.61
+    },
+    {
+      "model": "Seasonal Naive (7-day lag)",
+      "mae": 19.36,
+      "rmse": 27.33,
+      "mape_pct": 3.91
+    }
+  ],
+  "total_forecast_28d_orders": 13771.0,
+  "avg_daily_forecast_orders": 491.8,
+  "recent_14d_avg_actual": 507.5,
+  "history": [
+    {
+      "date": "2026-09-28",
+      "actual_orders": 581.0
+    },
+    {
+      "date": "2026-09-29",
+      "actual_orders": 536.0
+    },
+    {
+      "date": "2026-09-30",
+      "actual_orders": 635.0
+    },
+    {
+      "date": "2026-10-01",
+      "actual_orders": 559.0
+    },
+    {
+      "date": "2026-10-02",
+      "actual_orders": 526.0
+    },
+    {
+      "date": "2026-10-03",
+      "actual_orders": 523.0
+    },
+    {
+      "date": "2026-10-04",
+      "actual_orders": 586.0
+    },
+    {
+      "date": "2026-10-05",
+      "actual_orders": 536.0
+    },
+    {
+      "date": "2026-10-06",
+      "actual_orders": 534.0
+    },
+    {
+      "date": "2026-10-07",
+      "actual_orders": 514.0
+    },
+    {
+      "date": "2026-10-08",
+      "actual_orders": 520.0
+    },
+    {
+      "date": "2026-10-09",
+      "actual_orders": 551.0
+    },
+    {
+      "date": "2026-10-10",
+      "actual_orders": 587.0
+    },
+    {
+      "date": "2026-10-11",
+      "actual_orders": 524.0
+    },
+    {
+      "date": "2026-10-12",
+      "actual_orders": 518.0
+    },
+    {
+      "date": "2026-10-13",
+      "actual_orders": 564.0
+    },
+    {
+      "date": "2026-10-14",
+      "actual_orders": 532.0
+    },
+    {
+      "date": "2026-10-15",
+      "actual_orders": 551.0
+    },
+    {
+      "date": "2026-10-16",
+      "actual_orders": 546.0
+    },
+    {
+      "date": "2026-10-17",
+      "actual_orders": 532.0
+    },
+    {
+      "date": "2026-10-18",
+      "actual_orders": 548.0
+    },
+    {
+      "date": "2026-10-19",
+      "actual_orders": 490.0
+    },
+    {
+      "date": "2026-10-20",
+      "actual_orders": 521.0
+    },
+    {
+      "date": "2026-10-21",
+      "actual_orders": 527.0
+    },
+    {
+      "date": "2026-10-22",
+      "actual_orders": 496.0
+    },
+    {
+      "date": "2026-10-23",
+      "actual_orders": 521.0
+    },
+    {
+      "date": "2026-10-24",
+      "actual_orders": 472.0
+    },
+    {
+      "date": "2026-10-25",
+      "actual_orders": 533.0
+    },
+    {
+      "date": "2026-10-26",
+      "actual_orders": 480.0
+    },
+    {
+      "date": "2026-10-27",
+      "actual_orders": 522.0
+    },
+    {
+      "date": "2026-10-28",
+      "actual_orders": 543.0
+    },
+    {
+      "date": "2026-10-29",
+      "actual_orders": 471.0
+    },
+    {
+      "date": "2026-10-30",
+      "actual_orders": 521.0
+    },
+    {
+      "date": "2026-10-31",
+      "actual_orders": 494.0
+    },
+    {
+      "date": "2026-11-01",
+      "actual_orders": 507.0
+    },
+    {
+      "date": "2026-11-02",
+      "actual_orders": 521.0
+    },
+    {
+      "date": "2026-11-03",
+      "actual_orders": 525.0
+    },
+    {
+      "date": "2026-11-04",
+      "actual_orders": 502.0
+    },
+    {
+      "date": "2026-11-05",
+      "actual_orders": 522.0
+    },
+    {
+      "date": "2026-11-06",
+      "actual_orders": 524.0
+    },
+    {
+      "date": "2026-11-07",
+      "actual_orders": 529.0
+    },
+    {
+      "date": "2026-11-08",
+      "actual_orders": 514.0
+    },
+    {
+      "date": "2026-11-09",
+      "actual_orders": 509.0
+    },
+    {
+      "date": "2026-11-10",
+      "actual_orders": 522.0
+    },
+    {
+      "date": "2026-11-11",
+      "actual_orders": 504.0
+    },
+    {
+      "date": "2026-11-12",
+      "actual_orders": 510.0
+    },
+    {
+      "date": "2026-11-13",
+      "actual_orders": 505.0
+    },
+    {
+      "date": "2026-11-14",
+      "actual_orders": 524.0
+    },
+    {
+      "date": "2026-11-15",
+      "actual_orders": 493.0
+    },
+    {
+      "date": "2026-11-16",
+      "actual_orders": 499.0
+    },
+    {
+      "date": "2026-11-17",
+      "actual_orders": 516.0
+    },
+    {
+      "date": "2026-11-18",
+      "actual_orders": 551.0
+    },
+    {
+      "date": "2026-11-19",
+      "actual_orders": 447.0
+    },
+    {
+      "date": "2026-11-20",
+      "actual_orders": 516.0
+    },
+    {
+      "date": "2026-11-21",
+      "actual_orders": 505.0
+    },
+    {
+      "date": "2026-11-22",
+      "actual_orders": 504.0
+    }
+  ],
+  "holdout_comparison": [
+    {
+      "date": "2026-11-09",
+      "actual": 509.0,
+      "seasonal_naive": 521.0,
+      "holt_winters": 485.9,
+      "sarima": 521.3
+    },
+    {
+      "date": "2026-11-10",
+      "actual": 522.0,
+      "seasonal_naive": 525.0,
+      "holt_winters": 498.5,
+      "sarima": 515.4
+    },
+    {
+      "date": "2026-11-11",
+      "actual": 504.0,
+      "seasonal_naive": 502.0,
+      "holt_winters": 507.0,
+      "sarima": 506.3
+    },
+    {
+      "date": "2026-11-12",
+      "actual": 510.0,
+      "seasonal_naive": 522.0,
+      "holt_winters": 484.7,
+      "sarima": 520.9
+    },
+    {
+      "date": "2026-11-13",
+      "actual": 505.0,
+      "seasonal_naive": 524.0,
+      "holt_winters": 496.4,
+      "sarima": 515.0
+    },
+    {
+      "date": "2026-11-14",
+      "actual": 524.0,
+      "seasonal_naive": 529.0,
+      "holt_winters": 487.7,
+      "sarima": 517.6
+    },
+    {
+      "date": "2026-11-15",
+      "actual": 493.0,
+      "seasonal_naive": 514.0,
+      "holt_winters": 500.2,
+      "sarima": 514.6
+    },
+    {
+      "date": "2026-11-16",
+      "actual": 499.0,
+      "seasonal_naive": 521.0,
+      "holt_winters": 475.8,
+      "sarima": 511.1
+    },
+    {
+      "date": "2026-11-17",
+      "actual": 516.0,
+      "seasonal_naive": 525.0,
+      "holt_winters": 488.5,
+      "sarima": 511.8
+    },
+    {
+      "date": "2026-11-18",
+      "actual": 551.0,
+      "seasonal_naive": 502.0,
+      "holt_winters": 497.0,
+      "sarima": 513.2
+    },
+    {
+      "date": "2026-11-19",
+      "actual": 447.0,
+      "seasonal_naive": 522.0,
+      "holt_winters": 474.6,
+      "sarima": 509.1
+    },
+    {
+      "date": "2026-11-20",
+      "actual": 516.0,
+      "seasonal_naive": 524.0,
+      "holt_winters": 486.3,
+      "sarima": 509.8
+    },
+    {
+      "date": "2026-11-21",
+      "actual": 505.0,
+      "seasonal_naive": 529.0,
+      "holt_winters": 477.6,
+      "sarima": 508.5
+    },
+    {
+      "date": "2026-11-22",
+      "actual": 504.0,
+      "seasonal_naive": 514.0,
+      "holt_winters": 490.1,
+      "sarima": 508.5
+    }
+  ],
+  "forecast_28d": [
+    {
+      "date": "2026-11-23",
+      "forecast_orders": 501.9,
+      "pi80_low": 467.5,
+      "pi80_high": 536.4,
+      "pi95_low": 449.2,
+      "pi95_high": 554.6
+    },
+    {
+      "date": "2026-11-24",
+      "forecast_orders": 501.6,
+      "pi80_low": 467.1,
+      "pi80_high": 536.0,
+      "pi95_low": 448.9,
+      "pi95_high": 554.3
+    },
+    {
+      "date": "2026-11-25",
+      "forecast_orders": 516.1,
+      "pi80_low": 481.6,
+      "pi80_high": 550.6,
+      "pi95_low": 463.4,
+      "pi95_high": 568.9
+    },
+    {
+      "date": "2026-11-26",
+      "forecast_orders": 478.7,
+      "pi80_low": 444.2,
+      "pi80_high": 513.3,
+      "pi95_low": 425.9,
+      "pi95_high": 531.5
+    },
+    {
+      "date": "2026-11-27",
+      "forecast_orders": 505.3,
+      "pi80_low": 470.7,
+      "pi80_high": 539.8,
+      "pi95_low": 452.4,
+      "pi95_high": 558.1
+    },
+    {
+      "date": "2026-11-28",
+      "forecast_orders": 496.6,
+      "pi80_low": 462.0,
+      "pi80_high": 531.2,
+      "pi95_low": 443.7,
+      "pi95_high": 549.5
+    },
+    {
+      "date": "2026-11-29",
+      "forecast_orders": 502.9,
+      "pi80_low": 468.3,
+      "pi80_high": 537.6,
+      "pi95_low": 450.0,
+      "pi95_high": 555.9
+    },
+    {
+      "date": "2026-11-30",
+      "forecast_orders": 495.8,
+      "pi80_low": 457.8,
+      "pi80_high": 533.9,
+      "pi95_low": 437.6,
+      "pi95_high": 554.0
+    },
+    {
+      "date": "2026-12-01",
+      "forecast_orders": 495.0,
+      "pi80_low": 456.9,
+      "pi80_high": 533.2,
+      "pi95_low": 436.8,
+      "pi95_high": 553.3
+    },
+    {
+      "date": "2026-12-02",
+      "forecast_orders": 490.9,
+      "pi80_low": 452.7,
+      "pi80_high": 529.0,
+      "pi95_low": 432.5,
+      "pi95_high": 549.3
+    },
+    {
+      "date": "2026-12-03",
+      "forecast_orders": 498.5,
+      "pi80_low": 460.3,
+      "pi80_high": 536.7,
+      "pi95_low": 440.0,
+      "pi95_high": 556.9
+    },
+    {
+      "date": "2026-12-04",
+      "forecast_orders": 491.6,
+      "pi80_low": 453.3,
+      "pi80_high": 529.9,
+      "pi95_low": 433.1,
+      "pi95_high": 550.1
+    },
+    {
+      "date": "2026-12-05",
+      "forecast_orders": 492.7,
+      "pi80_low": 454.4,
+      "pi80_high": 531.0,
+      "pi95_low": 434.1,
+      "pi95_high": 551.3
+    },
+    {
+      "date": "2026-12-06",
+      "forecast_orders": 490.4,
+      "pi80_low": 452.0,
+      "pi80_high": 528.8,
+      "pi95_low": 431.7,
+      "pi95_high": 549.1
+    },
+    {
+      "date": "2026-12-07",
+      "forecast_orders": 491.2,
+      "pi80_low": 452.8,
+      "pi80_high": 529.6,
+      "pi95_low": 432.4,
+      "pi95_high": 549.9
+    },
+    {
+      "date": "2026-12-08",
+      "forecast_orders": 490.5,
+      "pi80_low": 452.0,
+      "pi80_high": 528.9,
+      "pi95_low": 431.7,
+      "pi95_high": 549.3
+    },
+    {
+      "date": "2026-12-09",
+      "forecast_orders": 490.6,
+      "pi80_low": 452.1,
+      "pi80_high": 529.0,
+      "pi95_low": 431.7,
+      "pi95_high": 549.4
+    },
+    {
+      "date": "2026-12-10",
+      "forecast_orders": 488.0,
+      "pi80_low": 449.4,
+      "pi80_high": 526.5,
+      "pi95_low": 429.0,
+      "pi95_high": 546.9
+    },
+    {
+      "date": "2026-12-11",
+      "forecast_orders": 488.7,
+      "pi80_low": 450.1,
+      "pi80_high": 527.3,
+      "pi95_low": 429.7,
+      "pi95_high": 547.7
+    },
+    {
+      "date": "2026-12-12",
+      "forecast_orders": 487.6,
+      "pi80_low": 448.9,
+      "pi80_high": 526.2,
+      "pi95_low": 428.5,
+      "pi95_high": 546.6
+    },
+    {
+      "date": "2026-12-13",
+      "forecast_orders": 487.2,
+      "pi80_low": 448.6,
+      "pi80_high": 525.9,
+      "pi95_low": 428.1,
+      "pi95_high": 546.4
+    },
+    {
+      "date": "2026-12-14",
+      "forecast_orders": 486.2,
+      "pi80_low": 447.4,
+      "pi80_high": 525.0,
+      "pi95_low": 426.9,
+      "pi95_high": 545.5
+    },
+    {
+      "date": "2026-12-15",
+      "forecast_orders": 485.5,
+      "pi80_low": 446.7,
+      "pi80_high": 524.3,
+      "pi95_low": 426.2,
+      "pi95_high": 544.9
+    },
+    {
+      "date": "2026-12-16",
+      "forecast_orders": 484.6,
+      "pi80_low": 445.8,
+      "pi80_high": 523.5,
+      "pi95_low": 425.2,
+      "pi95_high": 544.1
+    },
+    {
+      "date": "2026-12-17",
+      "forecast_orders": 484.4,
+      "pi80_low": 445.5,
+      "pi80_high": 523.3,
+      "pi95_low": 424.9,
+      "pi95_high": 543.9
+    },
+    {
+      "date": "2026-12-18",
+      "forecast_orders": 483.4,
+      "pi80_low": 444.4,
+      "pi80_high": 522.3,
+      "pi95_low": 423.8,
+      "pi95_high": 542.9
+    },
+    {
+      "date": "2026-12-19",
+      "forecast_orders": 482.8,
+      "pi80_low": 443.8,
+      "pi80_high": 521.8,
+      "pi95_low": 423.1,
+      "pi95_high": 542.4
+    },
+    {
+      "date": "2026-12-20",
+      "forecast_orders": 482.0,
+      "pi80_low": 443.0,
+      "pi80_high": 521.0,
+      "pi95_low": 422.3,
+      "pi95_high": 541.7
+    }
+  ],
+  "assumptions": [
+    "Assumes current 16-store footprint, \u20b925 control / \u20b90 treatment pricing, and no major holiday or weather shock.",
+    "Only 56 days (8 weeks) of night history exist post-launch; novelty decay in W9\u2013W12 produces a slight downward trend.",
+    "If free delivery is ended as recommended, baseline demand should step down gently relative to early novelty weeks\u2014monitor actual Week 17\u201320 post-change run rate."
+  ]
+}
