@@ -13,7 +13,7 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from dashboard.components.data_loader import load_filter_options
 from dashboard.components.theme import apply_custom_css
-from dashboard.pages import (
+from dashboard.views import (
     ask_the_data,
     bonus_forecast,
     data_quality,
